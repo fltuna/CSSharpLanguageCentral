@@ -104,7 +104,7 @@ public class CsSharpLanguageCentral : BasePlugin
     {
         var player = Utilities.GetPlayerFromSlot(slot);
         
-        if (player == null)
+        if (player == null || player.IsBot || player.IsHLTV)
             return;
 
         _clientCountry.Remove(slot, out var country);
@@ -150,6 +150,12 @@ public class CsSharpLanguageCentral : BasePlugin
 
     private void OnClientConnect(int playerSlot, string name, string ipAddress)
     {
+        Console.WriteLine($"playerSlot: {playerSlot}, name: {name}, ipAddress: {ipAddress}");
+        
+        // To prevent error spam caused by bots
+        if (ipAddress == "127.0.0.1")
+            return;
+        
         var split = ipAddress.Split(":");
         var ip = split[0];
         var port = split[1];
